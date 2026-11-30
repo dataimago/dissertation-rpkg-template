@@ -47,7 +47,13 @@ cd ui/www && quarto render --to pdf
 You only need this to build the thesis on your own machine; pushing to `main` builds it on GitHub.
 
 - [Quarto](https://quarto.org/docs/get-started/) at the version the build pins (`version:` in `.github/workflows/build-thesis.yml`, 1.11.9 at the time of writing; older releases are on [Quarto's download page](https://quarto.org/docs/download/prerelease.html) and its GitHub releases), so your local PDF matches the one GitHub builds.
-- A current **TeX Live** (2026 or newer), for example [MacTeX](https://tug.org/mactex/) or Homebrew's `texlive` on a Mac, or TeX Live from [tug.org](https://tug.org/texlive/). TinyTeX (`quarto install tinytex`) is not enough for the house class. After installing it, run `tlmgr install tex-gyre tex-gyre-math luamml tagpdf latex-lab latexmk selnolig xurl bookmark pdflscape caption unicode-math fontspec setspace framed footnotehyper booktabs fancyvrb float xcolor colorprofiles tcolorbox fontawesome5 pgf` (from a terminal; on a system install it needs `sudo`). This is the build's own list, and a full MacTeX already has most of it.
+- **TeX Live** 2026 or newer, as a full install: [MacTeX](https://tug.org/mactex/) or Homebrew's `texlive` on a Mac, or TeX Live from [tug.org](https://tug.org/texlive/) with its default (full) scheme. A full install has every package the build uses, so there is nothing more to install and no `sudo` step. TinyTeX (`quarto install tinytex`) is not enough for the house class.
+- Only if your TeX Live is a smaller one (BasicTeX, or a "medium" or "basic" scheme): add the build's own package list with `tlmgr`, in a terminal (a system-wide install asks for `sudo`):
+
+  ```sh
+  tlmgr install tex-gyre tex-gyre-math luamml tagpdf latex-lab latexmk selnolig xurl bookmark pdflscape caption unicode-math fontspec setspace framed footnotehyper booktabs fancyvrb float xcolor colorprofiles tcolorbox fontawesome5 pgf
+  ```
+- A build that worked ends with `Output created: ... thesis.pdf` and prints no line starting with `WARN` or `ERROR`. If yours prints one, read it: it names what to fix.
 - The fonts are TeX Gyre, which come with TeX Live. If a build complains that a font is missing, your TeX Live lacks `tex-gyre` and `tex-gyre-math`.
 - R, with the packages in `DESCRIPTION`, because the chapters can run R chunks.
 
