@@ -21,7 +21,7 @@
 # The files that came from dataimago keep their own licences and are named
 # one by one: the template's tooling (MIT), the thesis class (LPPL 1.3c or
 # later) and the Noto fonts (SIL Open Font License 1.1, the Noto Project
-# Authors). The four citation styles in ui/www/csl/ came from the Citation
+# Authors). The citation styles in ui/www/csl/ came from the Citation
 # Style Language project and keep its licence (CC BY-SA 3.0); they are
 # neither dataimago's nor the author's. The texts are in LICENSES/.
 #
@@ -172,10 +172,13 @@ SPDX-License-Identifier = "OFL-1.1"
 # came with.
 [[annotations]]
 path = [
+  "ui/www/csl/american-medical-association.csl",
+  "ui/www/csl/american-statistical-association.csl",
   "ui/www/csl/apa.csl",
   "ui/www/csl/chicago-author-date.csl",
   "ui/www/csl/harvard-cite-them-right.csl",
   "ui/www/csl/modern-language-association.csl",
+  "ui/www/csl/nlm-citation-sequence.csl",
 ]
 SPDX-FileCopyrightText = "Citation Style Language project and the authors and contributors each file names"
 SPDX-License-Identifier = "CC-BY-SA-3.0"
