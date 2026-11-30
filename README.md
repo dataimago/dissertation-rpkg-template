@@ -53,7 +53,7 @@ You only need this to build the thesis on your own machine; pushing to `main` bu
   ```sh
   tlmgr install tex-gyre tex-gyre-math luamml tagpdf latex-lab latexmk selnolig xurl bookmark pdflscape caption unicode-math fontspec setspace framed footnotehyper booktabs fancyvrb float xcolor colorprofiles tcolorbox fontawesome5 pgf
   ```
-- A build that worked ends with `Output created: ... thesis.pdf` and prints no line starting with `WARN` or `ERROR`. If yours prints one, read it: it names what to fix.
+- A build worked when it ends with `Output created:` and the path of `thesis.pdf`. A build that failed stops with a line starting with `ERROR`, and names what is missing. The book as dissertation.ai made it builds without a single `WARN` line; one that appears later comes from something added since, does not stop the PDF, and says what to look at.
 - The fonts are TeX Gyre, which come with TeX Live. If a build complains that a font is missing, your TeX Live lacks `tex-gyre` and `tex-gyre-math`.
 - R, with the packages in `DESCRIPTION`, because the chapters can run R chunks.
 
