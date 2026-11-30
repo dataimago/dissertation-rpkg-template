@@ -22,6 +22,10 @@ book:
     - ai-contribution-statement.qmd
 
 bibliography: references.bib
+# The citation style: a CSL file in csl/. dissertation.ai sets this line to
+# the style you chose in the interview. To change it, name another file in
+# csl/; for a style that is not there, see csl/README.md.
+csl: csl/apa.csl
 lang: en-US
 
 # The title page and front matter come from the house class (thesis-class/)

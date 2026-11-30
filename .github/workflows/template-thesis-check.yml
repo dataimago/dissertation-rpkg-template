@@ -41,6 +41,24 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 ui/www/thesis-class/sync.py check
+      # The citation styles in ui/www/csl/ are unchanged copies from the Citation
+      # Style Language project (CC BY-SA 3.0): each is the file source.json
+      # records, nothing else is in the folder, and _quarto.yml names one of them.
+      - name: The citation styles are the recorded copies
+        run: |
+          set -eu
+          cd ui/www
+          python3 - <<'PY'
+          import hashlib, json, os, re, sys
+          rec = json.load(open('csl/source.json'))['files']
+          have = sorted(f for f in os.listdir('csl') if f.endswith('.csl'))
+          bad = [f for f in have if hashlib.sha256(open(f'csl/{f}', 'rb').read()).hexdigest() != rec.get(f)]
+          if have != sorted(rec) or bad:
+              sys.exit(f'::error::ui/www/csl differs from csl/source.json (files {have}; changed or unrecorded {bad})')
+          m = re.search(r'^csl: *csl/(\S+)$', open('_quarto.yml').read(), re.M)
+          if not m or m.group(1) not in rec:
+              sys.exit('::error::_quarto.yml must name a file in csl/ on its csl: line')
+          PY
       # The TeX Live pin in both workflows equals tools/texlive-pin.txt in the registry at the
       # commit the vendored class came from: the registry's CI built that class on that snapshot.
       - name: The TeX Live pin matches the registry

@@ -76,7 +76,7 @@ Most institutional formatting differs from the house profile in:
 - **Heading style, spacing and numbering**
 - **Page numbers** (position, roman front matter, first page shown or not)
 - **Font and type size** (some institutions require Times New Roman or 12 pt; the house default is TeX Gyre Termes, a Times clone)
-- **Citation style** (APA, Chicago, institution-specific): set with `csl:` in `_quarto.yml`, not in the profile
+- **Citation style** (APA, Chicago, institution-specific): the `csl:` line in `_quarto.yml` names a file in `csl/`, not the profile; `csl/README.md` says how to add a style that is not there
 
 ## Keeping the copy current
 

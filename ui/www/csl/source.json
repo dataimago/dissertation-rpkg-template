@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/citation-style-language/styles",
+  "commit": "2af1e5307375f5471e6c20a4050af5f5e41aacf2",
+  "license": "CC-BY-SA-3.0",
+  "files": {
+    "apa.csl": "3917def5fc951b104d64216c3373096042368b9704ba269ca83c14ebaba889fc",
+    "chicago-author-date.csl": "002fade78d7e4fe9d42936a16b43a8066b097013f6255df40b1bfba6631eff9b",
+    "harvard-cite-them-right.csl": "0ca3d2c7c881cd98cdd81098b5349f5921edf430498aa9a5a41918621cf7cc45",
+    "modern-language-association.csl": "e1432698ef28938d044b06bd45ddcc57d6b974cec25f71007075646a11f99484"
+  }
+}
