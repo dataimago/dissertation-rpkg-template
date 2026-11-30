@@ -1,15 +1,22 @@
 # AI Contribution and Authorship Statement {.unnumbered}
 
-<!-- This appendix discloses how AI systems contributed to the dissertation.
-     It ships in every dataimago-generated thesis because transparent
-     disclosure is core to AI-native scholarship. If your institution
-     forbids or does not require such a statement, delete this file and its
-     line under `appendices:` in `_quarto.yml`.
+<!-- DRAFT, NOT IN YOUR THESIS. This file is in no build: neither the PDF nor
+     the web book includes it until you add it yourself.
 
-     Replace every [bracketed prompt] with your specifics. Your repository's
-     AI assistant can draft this from the project's actual history (commit
-     log, wiki activity log, experiment registry) — ask it to keep the
-     statement factual and auditable, never aspirational. -->
+     It is a starting point for a statement of how AI systems contributed to
+     the dissertation. Whether you need one, and what it must say, is for your
+     institution and your committee to tell you.
+
+     To use it: replace every [bracketed prompt] with your specifics, then add
+     these two lines under `book:` in `_quarto.yml`, after `chapters:`:
+
+       appendices:
+         - ai-contribution-statement.qmd
+
+     Your repository's AI assistant can draft the statement from the project's
+     actual history (commit log, wiki activity log, experiment registry): ask
+     it to keep the statement factual and auditable, never aspirational. If
+     you do not want a statement, delete this file. -->
 
 This dissertation represents the intellectual work of [author name] with
 substantive assistance from AI-based systems — [list the AI tools and

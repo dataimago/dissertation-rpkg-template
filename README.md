@@ -47,7 +47,13 @@ cd ui/www && quarto render --to pdf
 You only need this to build the thesis on your own machine; pushing to `main` builds it on GitHub.
 
 - [Quarto](https://quarto.org/docs/get-started/) at the version the build pins (`version:` in `.github/workflows/build-thesis.yml`, 1.11.9 at the time of writing; older releases are on [Quarto's download page](https://quarto.org/docs/download/prerelease.html) and its GitHub releases), so your local PDF matches the one GitHub builds.
-- A current **TeX Live** (2026 or newer), for example [MacTeX](https://tug.org/mactex/) or Homebrew's `texlive` on a Mac, or TeX Live from [tug.org](https://tug.org/texlive/). TinyTeX (`quarto install tinytex`) is not enough for the house class. After installing it, run `tlmgr install tex-gyre tex-gyre-math luamml tagpdf latex-lab latexmk selnolig xurl bookmark pdflscape caption unicode-math fontspec setspace framed footnotehyper booktabs fancyvrb float xcolor colorprofiles tcolorbox fontawesome5 pgf` (from a terminal; on a system install it needs `sudo`). This is the build's own list, and a full MacTeX already has most of it.
+- **TeX Live** 2026 or newer, as a full install: [MacTeX](https://tug.org/mactex/) or Homebrew's `texlive` on a Mac, or TeX Live from [tug.org](https://tug.org/texlive/) with its default (full) scheme. A full install has every package the build uses, so there is nothing more to install and no `sudo` step. TinyTeX (`quarto install tinytex`) is not enough for the house class.
+- Only if your TeX Live is a smaller one (BasicTeX, or a "medium" or "basic" scheme): add the build's own package list with `tlmgr`, in a terminal (a system-wide install asks for `sudo`):
+
+  ```sh
+  tlmgr install tex-gyre tex-gyre-math luamml tagpdf latex-lab latexmk selnolig xurl bookmark pdflscape caption unicode-math fontspec setspace framed footnotehyper booktabs fancyvrb float xcolor colorprofiles tcolorbox fontawesome5 pgf
+  ```
+- A build worked when it ends with `Output created:` and the path of `thesis.pdf`. A build that failed stops with a line starting with `ERROR`, and names what is missing. The book as dissertation.ai made it builds without a single `WARN` line; one that appears later comes from something added since, does not stop the PDF, and says what to look at.
 - The fonts are TeX Gyre, which come with TeX Live. If a build complains that a font is missing, your TeX Live lacks `tex-gyre` and `tex-gyre-math`.
 - R, with the packages in `DESCRIPTION`, because the chapters can run R chunks.
 
@@ -60,7 +66,20 @@ You only need this to build the thesis on your own machine; pushing to `main` bu
 | Thesis formatting (margins, fonts, spacing, front pages) | a profile in `ui/www/profiles/` (see `ui/www/THESIS-CLS-README.md`) |
 | Title page details (degree, department, committee) | the `thesis:` block in `ui/www/_quarto.yml`, the one place the PDF reads them from |
 | Quarto book config (chapters list, PDF format) | `ui/www/_quarto.yml` |
+| A statement of how AI contributed to the dissertation, if your institution or committee asks for one | `ui/www/ai-contribution-statement.qmd`: a draft with prompts to replace. It is in no build, PDF or web, until you list it under `appendices:` in `ui/www/_quarto.yml` (the file says how) |
 | Methodology R code | `R/*.R` |
+
+## What you still have to add
+
+dissertation.ai wrote your title, your name, your institution, your degree, your advisor, the committee members you named, your chapters and your abstract into the book. It wrote nothing you did not give, so these are absent until you add them, and the PDF leaves each out until then:
+
+- **Your department.** The interview does not ask for it. Add `department:` to the `thesis:` block in `ui/www/_quarto.yml`.
+- **Each person's title** ("Professor", "Associate Professor"). The interview asks for names only. Add `title:` to a person's line in the same block.
+- **Committee members**, if you named none: add them under `committee:` in the same block. Until then the committee page lists your advisor alone.
+- **The field of your degree**, if the program you gave did not name one: `field:` under `degree:`.
+- **Your acknowledgments**, and a dedication if you want one: `ui/www/chapters/00-front-matter.qmd`.
+
+Your institution may require some of these on the title page or the abstract page. Check its formatting guide before you submit.
 
 ## The website
 

@@ -194,7 +194,18 @@ jobs:
 
       - name: Render the sample thesis
         working-directory: ${{ runner.temp }}/sample/ui/www
-        run: quarto render --to pdf
+        run: |
+          set -o pipefail
+          quarto render --to pdf 2>&1 | tee "$RUNNER_TEMP/render.log"
+
+      # An author cannot tell a build that worked from one that did not when the
+      # log is full of warnings (fresh-eyes walks, 2026-11: 37 to 49 "WARN: PDF
+      # accessibility" lines on a good build). The starting point prints none.
+      - name: The build log has no warning
+        run: |
+          if sed 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/render.log" | grep -n -E '^(WARN|WARNING)\b'; then
+            echo "::error::the sample thesis build printed a warning; an author's first build must print none"; exit 1
+          fi
 
       - name: Check the PDF
         run: |
@@ -204,6 +215,33 @@ jobs:
           grep -q '^Tagged: *yes' /tmp/pdfinfo.txt || { echo "::error::the sample PDF is not tagged"; exit 1; }
           pdffonts "$PDF"
           sh ui/www/thesis-class/check-pdf-fonts.sh "$RUNNER_TEMP/sample/ui/www" "$PDF"
+
+      # What an author's first PDF must not carry over from this template: the
+      # book starts at Chapter 1 with their own first chapter (the landing page
+      # and the front- and back-matter host pages are not chapters), nothing
+      # prints for a page they have not written, and the bibliography has the
+      # heading the profile gives it (house: "Bibliography").
+      - name: The PDF has no template leftovers
+        run: |
+          set -eu
+          pdftotext -layout "$RUNNER_TEMP/sample/docs/thesis.pdf" - | grep -v '^[[:space:]]*$' > /tmp/thesis.txt
+          grep -A1 -E '^[[:space:]]*Chapter 1[[:space:]]*$' /tmp/thesis.txt | grep -q 'A Sample Chapter' \
+            || { echo "::error::Chapter 1 of the sample PDF is not the sample chapter"; grep -A1 -E '^[[:space:]]*Chapter [0-9]+[[:space:]]*$' /tmp/thesis.txt || true; exit 1; }
+          if grep -n -E 'About this thesis|Front matter|Back matter|Acknowledgments|Write this chapter here|Leave the block|landing page' /tmp/thesis.txt; then
+            echo "::error::the sample PDF prints text of the template itself (above)"; exit 1
+          fi
+          # ai-contribution-statement.qmd is a draft beside the book, in no build
+          # until the author lists it; nothing in the PDF is a [bracketed prompt].
+          if grep -n -E 'AI Contribution|\[[a-z][^]]*\]' /tmp/thesis.txt; then
+            echo "::error::the sample PDF prints the draft AI statement or a bracketed prompt (above)"; exit 1
+          fi
+          # The block names an advisor and nothing the interview does not ask: no
+          # department, no further member, no titles. The PDF invents none.
+          if grep -n -E 'Your Department|Your Field|Committee Member|Professor|, *,' /tmp/thesis.txt; then
+            echo "::error::the sample PDF prints a stand-in person, department or title (above)"; exit 1
+          fi
+          grep -q -E '^[[:space:]]*Bibliography[[:space:]]*$' /tmp/thesis.txt \
+            || { echo "::error::the sample PDF has no bibliography heading"; exit 1; }
 
       - name: Keep the PDF
         if: always()

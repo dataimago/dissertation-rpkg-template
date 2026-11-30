@@ -14,8 +14,6 @@
 -->
 
 ::: {.acknowledgments}
-Acknowledgments for your advisor, committee, family, funders. If you have
-funding to acknowledge, also fill in your `dataimago-spec.yaml`'s `funding`
-section; that field can be used to auto-render this section in a future
-iteration.
+<!-- Write your acknowledgments here, in place of this comment. While this
+     block holds no text, the PDF has no acknowledgments page. -->
 :::

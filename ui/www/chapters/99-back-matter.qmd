@@ -1,17 +1,13 @@
----
-title: "Back matter"
----
-
 # References {.unnumbered}
 
-The bibliography is rendered automatically from `../references.bib` into the
-block below; the profile sets its heading. Leave the block as it is.
+<!-- The bibliography: every work you cite with [@key] is listed here, from
+     ../references.bib. The profile sets this page's heading in the PDF, so
+     leave the heading and the block below as they are, and write nothing else
+     on this page.
+
+     An appendix is a file of its own: copy chapters/_chapter.qmd to
+     chapters/appendix-a.qmd, change its heading, and list the file under
+     `appendices:` in ../_quarto.yml. -->
 
 ::: {#refs}
 :::
-
-# Appendices {.unnumbered}
-
-Optional. If you have appendices (data tables, supplementary analyses, code
-listings, interview protocols), add them as `chapters/99a-appendix-X.qmd`,
-`99b-appendix-Y.qmd`, etc. and reference them in `../_quarto.yml`.

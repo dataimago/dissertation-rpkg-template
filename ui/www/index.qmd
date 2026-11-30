@@ -6,9 +6,11 @@ abstract: |
   this page.
 ---
 
-::: {.content-visible when-format="html"}
+<!-- This page has no heading on purpose: the web book shows the book's title
+     here, and the PDF takes only the abstract above. A heading of any level
+     on this page would become "Chapter 1" of the PDF. -->
 
-# About this thesis
+::: {.content-visible when-format="html"}
 
 This is the landing page for {{user.name}}'s dissertation, "{{thesis.workingTitle}}",
 at {{institution.name}} ({{institution.degreeProgram}}).
@@ -20,9 +22,7 @@ to `ui/www/` or `R/`; a stable copy is committed to `docs/thesis.pdf` by the
 **Read it:** [the thesis PDF](thesis.pdf) (latest CI build) · [the R package
 reference](r-package.qmd) (functions, rendered from the roxygen docs).
 
-## Formatting
-
-See [`THESIS-CLS-README.md`](THESIS-CLS-README.md) for how the house thesis
+**Formatting:** see [`THESIS-CLS-README.md`](THESIS-CLS-README.md) for how the house thesis
 class and your institution's profile format the PDF, and how to change them.
 
 :::
