@@ -18,8 +18,11 @@ book:
     - index.qmd
     - chapters/00-front-matter.qmd
     - chapters/99-back-matter.qmd
-  appendices:
-    - ai-contribution-statement.qmd
+  # An appendix is a file of its own, listed here:
+  # appendices:
+  #   - chapters/appendix-a.qmd
+  # ai-contribution-statement.qmd, beside this file, is a draft for you to
+  # write. It is in no build until you list it under `appendices:`.
 
 bibliography: references.bib
 # The citation style: a CSL file in csl/. dissertation.ai sets this line to
@@ -34,26 +37,27 @@ lang: en-US
 # numbers) live in the profile, not in this file. See THESIS-CLS-README.md.
 # This block is the one place the title page and the committee page are read
 # from. dissertation.ai fills it in from your interview answers when it makes
-# your repository; after that, edit it here. The class stops the build if a
-# field is empty.
+# your repository; after that, edit it here. It writes only what you gave: a
+# line that starts with "#" below is something the interview did not ask, or
+# you did not give, and the PDF leaves it out until you add it. Check what your
+# institution requires on these pages before you submit.
 thesis:
   profile: house # the formatting profile in profiles/; see THESIS-CLS-README.md
   institution: "{{institution.name}}"
   # The degree as the title page reads it. dissertation.ai splits the program
   # you gave ("{{institution.degreeProgram}}") into a name and a field when it
-  # can; check both.
+  # can; check both. Without a `field:` line under `degree:` the title page
+  # names the degree alone.
   degree:
     name: Doctor of Philosophy
-    field: Your Field
-  # The interview does not ask for your department: write it here.
-  department: "Your Department"
-  # The interview asks for names only, so each title is a stand-in: correct it.
+  # The interview does not ask for your department, or for anyone's title. To
+  # print them, add a line `department: "Department of ..."` to this block, and
+  # a title to a person's line: { name: "...", title: Professor, role: chair }
   advisors:
-    - { name: "Your Advisor", title: Professor, role: chair }
-  # One line for each member; the class needs at least one.
-  committee:
-    - { name: "Committee Member One", title: Professor }
-    - { name: "Committee Member Two", title: Professor }
+    - { name: "Your Advisor", role: chair }
+  # The committee members besides your advisor go under `committee:`, one line
+  # each: `- { name: "...", title: Professor }`. Without any, the committee
+  # page lists your advisor alone.
   # keywords: [first keyword, second keyword]
 
 format:

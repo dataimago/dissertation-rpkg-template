@@ -230,6 +230,16 @@ jobs:
           if grep -n -E 'About this thesis|Front matter|Back matter|Acknowledgments|Write this chapter here|Leave the block|landing page' /tmp/thesis.txt; then
             echo "::error::the sample PDF prints text of the template itself (above)"; exit 1
           fi
+          # ai-contribution-statement.qmd is a draft beside the book, in no build
+          # until the author lists it; nothing in the PDF is a [bracketed prompt].
+          if grep -n -E 'AI Contribution|\[[a-z][^]]*\]' /tmp/thesis.txt; then
+            echo "::error::the sample PDF prints the draft AI statement or a bracketed prompt (above)"; exit 1
+          fi
+          # The block names an advisor and nothing the interview does not ask: no
+          # department, no further member, no titles. The PDF invents none.
+          if grep -n -E 'Your Department|Your Field|Committee Member|Professor|, *,' /tmp/thesis.txt; then
+            echo "::error::the sample PDF prints a stand-in person, department or title (above)"; exit 1
+          fi
           grep -q -E '^[[:space:]]*Bibliography[[:space:]]*$' /tmp/thesis.txt \
             || { echo "::error::the sample PDF has no bibliography heading"; exit 1; }
 
